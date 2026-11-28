@@ -48,7 +48,8 @@ def test_letter_names_the_apps() -> None:
     assert "Happ" in letter.text
     assert "iPhone" in letter.text
     assert "Android" in letter.text
-    assert "TestFlight" in letter.text
+    assert "OneXray" in letter.text
+    assert "TestFlight" not in letter.text
 
 
 def test_letter_says_nothing_will_be_charged() -> None:

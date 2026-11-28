@@ -1,6 +1,11 @@
 import { useState, type ReactNode } from "react";
 import { routes } from "../app/navigation";
 import { Brand } from "../components/Brand";
+import {
+  APP_HAPP_IOS,
+  OneXraySubscriptionNote,
+  RussianStoreInstall,
+} from "../components/IosRussianStore";
 import { Mascot } from "../components/Mascot";
 import { ThemeToggle, type Theme } from "../components/ThemeToggle";
 import {
@@ -18,19 +23,13 @@ import "../help.css";
  * и единственная развилка та, без которой нельзя, какой App Store.
  *
  * 05.11.2026: incy убран отовсюду, его сняли с публикации в App Store.
- * Для айфона остался Happ: из зарубежного магазина напрямую, из
- * российского через TestFlight.
+ * 28.11.2026: TestFlight Happ закрыт. Для российского магазина советуем
+ * сменить страну App Store и поставить Happ, а кто не хочет, OneXray.
+ * Сам блок живёт в components/IosRussianStore.tsx, он общий с /help.
  */
 
 type Store = "foreign" | "russian";
 
-const APP_HAPP_IOS =
-  "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215";
-const APP_HAPP_TESTFLIGHT = "https://testflight.apple.com/join/ystvnbsP";
-const APP_TESTFLIGHT = "https://apps.apple.com/app/testflight/id899247664";
-const APP_V2RAGE = "https://apps.apple.com/us/app/v2rage/id6761075402";
-const APP_RABBITHOLE =
-  "https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629";
 const APP_HAPP_ANDROID =
   "https://play.google.com/store/apps/details?id=com.happproxy";
 const APP_HAPP_APK =
@@ -84,67 +83,6 @@ function InstallForeign() {
         Откройте магазин по кнопке и нажмите «Загрузить». Искать приложение по
         похожему названию не нужно.
       </p>
-    </>
-  );
-}
-
-function InstallRussian() {
-  return (
-    <>
-      <p>
-        Приложение называется <strong>Happ</strong>, и в российском App Store
-        его нет. Ставим через <strong>TestFlight</strong>: это официальное
-        приложение Apple, через него выдают программы, которых нет в магазине.
-      </p>
-      <ol className="help-cleanup-list">
-        <li>
-          Поставьте{" "}
-          <a href={APP_TESTFLIGHT} target="_blank" rel="noreferrer">
-            TestFlight
-          </a>{" "}
-          из App Store. Издатель Apple.
-        </li>
-        <li>Откройте нашу ссылку приглашения по кнопке ниже.</li>
-        <li>
-          Нажмите «Принять», затем «Установить». Happ появится на экране как
-          обычное приложение.
-        </li>
-      </ol>
-      <a
-        className="button button-primary"
-        href={APP_HAPP_TESTFLIGHT}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Happ через TestFlight ↗
-      </a>
-      <Notice>
-        <strong>Не ставьте «Happ» из российского App Store.</strong> Настоящего
-        Happ там нет, а по этому запросу магазин показывает подделки: «Happ VPN
-        ++», «Happ VPN Official», «Happ plus 2026» и похожие. С нашей подпиской
-        они не работают.
-      </Notice>
-      <details className="help-detail">
-        <summary>TestFlight не пустил: что делать</summary>
-        <p>
-          Бывает, что набор участников закрыт. Тогда подойдёт любое из этих
-          приложений, они делают то же самое, разница только в названиях
-          кнопок:
-        </p>
-        <p>
-          <a href={APP_V2RAGE} target="_blank" rel="noreferrer">
-            V2RAGE в App Store ↗
-          </a>
-          <br />
-          <a href={APP_RABBITHOLE} target="_blank" rel="noreferrer">
-            RabbitHole в App Store ↗
-          </a>
-        </p>
-        <p>
-          Если ни одно не ставится, напишите нам: подберём вариант под Ваш
-          телефон.
-        </p>
-      </details>
     </>
   );
 }
@@ -253,7 +191,11 @@ export function StartPage({
               </div>
               <ol className="help-steps">
                 <Step n={1} title="Поставьте приложение">
-                  {store === "foreign" ? <InstallForeign /> : <InstallRussian />}
+                  {store === "foreign" ? (
+                    <InstallForeign />
+                  ) : (
+                    <RussianStoreInstall />
+                  )}
                 </Step>
 
                 <Step n={2} title="Возьмите бесплатную неделю">
@@ -309,6 +251,7 @@ export function StartPage({
                       называться «Импорт из буфера обмена».
                     </li>
                   </ol>
+                  {store === "russian" && <OneXraySubscriptionNote />}
                   <Notice>
                     <strong>Что должно получиться:</strong> на экране появилось
                     название VPaNfi и список серверов. Если список пустой или

@@ -24,7 +24,8 @@ __all__ = [
 
 # 05.11.2026: incy сняли с публикации в App Store, в письмах остался
 # только Happ. В российском магазине его нет, поэтому рядом со ссылкой
-# на магазин идёт адрес инструкции: там разобран путь через TestFlight.
+# на магазин идёт адрес инструкции. 28.11.2026: TestFlight закрыт, там
+# теперь два пути: сменить страну App Store или поставить OneXray.
 APP_IPHONE = "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215"
 APP_ANDROID = "https://play.google.com/store/apps/details?id=com.happproxy"
 GUIDE_URL = "https://vpanfi.su/start"
@@ -89,8 +90,8 @@ def subscription_ready_letter(
   iPhone и iPad — HAPP: {APP_IPHONE}
   Android — HAPP: {APP_ANDROID}
 
-Если App Store у вас российский, Happ ставится через TestFlight.
-Как это сделать, по шагам: {GUIDE_URL}
+Если App Store у вас российский, Happ в нём нет: смените страну
+App Store или поставьте OneXray. Как это сделать, по шагам: {GUIDE_URL}
 
 Подписка действует до {until}.
 {pro_kabinet}
@@ -135,7 +136,8 @@ def subscription_ready_letter(
     </p>
 
     <p style="margin:0 0 20px;">Если App Store у вас российский, Happ
-      ставится через TestFlight. Как это сделать, по шагам:
+      в нём нет: смените страну App Store или поставьте OneXray. Как это
+      сделать, по шагам:
       <a href="{GUIDE_URL}" style="color:#5b53d6;">{GUIDE_URL}</a></p>
 
     <p style="margin:0 0 16px;">Подписка действует до
@@ -203,8 +205,8 @@ def trial_ready_letter(
   iPhone и iPad, Happ: {APP_IPHONE}
   Android, Happ: {APP_ANDROID}
 
-Если App Store у вас российский, Happ ставится через TestFlight.
-Вся установка по шагам: {GUIDE_URL}
+Если App Store у вас российский, Happ в нём нет: смените страну
+App Store или поставьте OneXray. Вся установка по шагам: {GUIDE_URL}
 
 Сохраните это письмо: та же ссылка понадобится, чтобы подключить
 другое устройство.
@@ -253,7 +255,8 @@ def trial_ready_letter(
     </p>
 
     <p style="margin:0 0 20px;">Если App Store у вас российский, Happ
-      ставится через TestFlight. Вся установка по шагам:
+      в нём нет: смените страну App Store или поставьте OneXray. Вся
+      установка по шагам:
       <a href="{GUIDE_URL}" style="color:#5b53d6;">{GUIDE_URL}</a></p>
 
     <p style="margin:0 0 16px;color:#6b6b6b;font-size:14px;">Сохраните это
