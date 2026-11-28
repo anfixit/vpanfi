@@ -136,47 +136,33 @@ class CabinetService:
                 install_url="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk",
             ),
             # 05.11.2026: incy сняли с публикации, остался только Happ.
-            # Для айфона путь зависит от магазина, поэтому вариантов два.
+            # 28.11.2026: TestFlight Happ закрыт. Для российского App Store
+            # советуем сменить страну магазина, а кто не хочет, OneXray: панель
+            # отдаёт ему тот же Xray JSON с автовыбором, что и Happ.
+            # V2RAGE и RabbitHole убраны: им панель отдаёт голый список ссылок.
             ConnectionClientResponse(
                 id="happ-ios",
                 name="HAPP",
                 platform="iPhone / iPad",
                 recommended=True,
                 description=(
-                    "Если App Store у вас не российский: ставится прямо "
-                    "из магазина."
+                    "Основное приложение. Если App Store у вас российский, "
+                    "Happ там нет: смените страну App Store, инструкция на "
+                    "vpanfi.su/start."
                 ),
                 install_url="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215",
             ),
             ConnectionClientResponse(
-                id="happ-ios-testflight",
-                name="HAPP (через TestFlight)",
+                id="onexray-ios",
+                name="OneXray",
                 platform="iPhone / iPad",
                 recommended=False,
                 description=(
-                    "Для российского App Store: там Happ нет, его выдают "
-                    "через TestFlight. Сначала поставьте TestFlight."
+                    "Для российского App Store, если страну менять не хотите. "
+                    "При добавлении подписки выберите панель Remnawave и "
+                    "включите HWID."
                 ),
-                install_url="https://testflight.apple.com/join/ystvnbsP",
-            ),
-            ConnectionClientResponse(
-                id="v2rage-ios",
-                name="V2RAGE",
-                platform="iPhone / iPad",
-                recommended=False,
-                description=(
-                    "Запасной вариант, если TestFlight не пустил: набор "
-                    "участников бывает закрыт."
-                ),
-                install_url="https://apps.apple.com/us/app/v2rage/id6761075402",
-            ),
-            ConnectionClientResponse(
-                id="rabbithole-ios",
-                name="RabbitHole",
-                platform="iPhone / iPad",
-                recommended=False,
-                description="Ещё один запасной вариант для айфона.",
-                install_url="https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629",
+                install_url="https://apps.apple.com/ru/app/onexray/id6745748773",
             ),
             ConnectionClientResponse(
                 id="happ-windows",

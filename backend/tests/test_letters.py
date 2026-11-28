@@ -44,7 +44,9 @@ def test_letter_tells_what_to_do_with_the_link() -> None:
     assert "Android" in letter.text
     # Happ нет в российском App Store: без адреса инструкции человек
     # с таким магазином упирается в пустой поиск и ставит подделку.
-    assert "TestFlight" in letter.text
+    assert "OneXray" in letter.text
+    assert "vpanfi.su/start" in letter.text
+    assert "TestFlight" not in letter.text
 
 
 def test_letter_names_the_date_the_subscription_runs_until() -> None:

@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { routes } from "../app/navigation";
 import { Brand } from "../components/Brand";
+import {
+  APP_HAPP_IOS,
+  OneXraySubscriptionNote,
+  RussianStoreInstall,
+} from "../components/IosRussianStore";
 import { Mascot } from "../components/Mascot";
 import { ThemeToggle, type Theme } from "../components/ThemeToggle";
 import { maxSupportUrl, supportEmail, telegramSupportUrl } from "../config";
@@ -15,15 +20,10 @@ const PLATFORMS: { id: Platform; label: string }[] = [
 ];
 /*
  * 05.11.2026: incy сняли с публикации в App Store, для айфона остался
- * Happ. Из зарубежного магазина он ставится напрямую, из российского
- * через TestFlight; если TestFlight не пустил, есть запасные.
+ * Happ. 28.11.2026: TestFlight Happ закрыт; для российского магазина
+ * советуем сменить страну и поставить Happ, а кто не хочет, OneXray.
+ * Блок общий со /start: components/IosRussianStore.tsx.
  */
-const APP_HAPP_IOS =
-  "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215";
-const APP_HAPP_TESTFLIGHT = "https://testflight.apple.com/join/ystvnbsP";
-const APP_V2RAGE = "https://apps.apple.com/us/app/v2rage/id6761075402";
-const APP_RABBITHOLE =
-  "https://apps.apple.com/ru/app/rabbithole-vpn-client/id6683309629";
 const APP_HAPP_ANDROID =
   "https://play.google.com/store/apps/details?id=com.happproxy";
 const APP_HAPP_APK =
@@ -514,9 +514,11 @@ function Troubleshooting({ platform }: { platform: Platform }) {
       <details className="help-detail">
         <summary>«Приложение не поддерживается» или серверов нет</summary>
         <p>
-          Убедитесь, что используете актуальный Happ по ссылкам на этой
-          странице. На айфоне из российского App Store это бывает подделка:
-          настоящего Happ в нём нет. Скопируйте ссылку целиком, без пробелов и обрезанного конца,
+          Убедитесь, что используете актуальный Happ или OneXray по ссылкам на
+          этой странице. На айфоне из российского App Store это бывает
+          подделка: настоящего Happ в нём нет. В OneXray это значит, что при
+          добавлении подписки не включён HWID: откройте подписку, включите
+          HWID и обновите её. Скопируйте ссылку целиком, без пробелов и обрезанного конца,
           и обновите подписку. Если сообщение осталось — пришлите название и
           версию приложения и текст ошибки. Это может быть проблема формата
           выдачи, её нужно проверить с нашей стороны.
@@ -600,41 +602,9 @@ function Setup({ platform }: { platform: Platform }) {
                 Happ в App Store ↗
               </a>
               <p>
-                <strong>App Store российский:</strong> Happ выдаётся через
-                TestFlight, официальное приложение Apple. Сначала поставьте
-                TestFlight из App Store, затем откройте ссылку приглашения и
-                нажмите «Принять» и «Установить».
+                <strong>App Store российский:</strong>
               </p>
-              <a
-                className="button button-ghost"
-                href={APP_HAPP_TESTFLIGHT}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Happ через TestFlight ↗
-              </a>
-              <Notice>
-                <strong>Настоящего Happ в российском App Store нет.</strong> По
-                этому запросу магазин показывает подделки: «Happ VPN ++», «Happ
-                VPN Official», «Happ plus 2026» и похожие. С нашей подпиской
-                они не работают. Если Happ у Вас уже установлен, оставьте его:
-                удалять или сгружать приложение не нужно.
-              </Notice>
-              <details className="help-detail">
-                <summary>TestFlight не пустил: запасные приложения</summary>
-                <p>
-                  Набор участников бывает закрыт. Тогда подойдёт любое из этих,
-                  они делают то же самое:{" "}
-                  <a href={APP_V2RAGE} target="_blank" rel="noreferrer">
-                    V2RAGE ↗
-                  </a>{" "}
-                  или{" "}
-                  <a href={APP_RABBITHOLE} target="_blank" rel="noreferrer">
-                    RabbitHole ↗
-                  </a>
-                  . Дальше всё так же, меняются только названия кнопок.
-                </p>
-              </details>
+              <RussianStoreInstall />
             </>
           ) : platform === "android" ? (
             <>
@@ -697,6 +667,7 @@ function Setup({ platform }: { platform: Platform }) {
             разрешите. Название пункта может быть «Вставить из буфера обмена»
             или «Импорт из буфера обмена».
           </p>
+          {ios && <OneXraySubscriptionNote />}
           <Notice>
             <strong>Что должно получиться:</strong> появилась группа VPaNfi со
             списком серверов или стран. Если список пуст или есть ошибка, не
